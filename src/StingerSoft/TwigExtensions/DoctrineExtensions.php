@@ -24,7 +24,7 @@ class DoctrineExtensions extends AbstractExtension {
 	 *
 	 * @param \StingerSoft\DoctrineCommons\Utils\DoctrineFunctionsInterface $doctrineFunctions
 	 */
-	public function setDoctrineFunctions(\StingerSoft\DoctrineCommons\Utils\DoctrineFunctionsInterface $doctrineFunctions = null): void {
+	public function setDoctrineFunctions(?\StingerSoft\DoctrineCommons\Utils\DoctrineFunctionsInterface $doctrineFunctions = null): void {
 		$this->doctrineFunctions = $doctrineFunctions;
 	}
 
