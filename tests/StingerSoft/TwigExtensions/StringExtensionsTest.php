@@ -9,20 +9,29 @@
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
+
 namespace StingerSoft\TwigExtensions;
 
-class StringExtensionsTest extends \PHPUnit_Framework_TestCase {
+use PHPUnit\Framework\TestCase;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
-	public function testGetFunctions() {
+class StringExtensionsTest extends TestCase {
+
+	public function testGetFunctions(): void {
 		$extension = new StringExtensions();
-		$this->assertCount(4, $extension->getFilters());
-		$this->assertContainsOnlyInstancesOf('Twig_SimpleFilter', $extension->getFilters());
+		$this->assertCount(5, $extension->getFilters());
+		$this->assertContainsOnlyInstancesOf('Twig\TwigFilter', $extension->getFilters());
 	}
 
-	public function testGetName() {
-		$extension = new StringExtensions();
-		$this->assertEquals('stinger_soft_string_extensions', $extension->getName());
+	/**
+	 * Runs the filters through Twig, as templates do
+	 */
+	public function testFiltersInTemplate(): void {
+		$twig = new Environment(new ArrayLoader(array(
+			'test' => "{{ 'ab'|repeat(2) }} {{ 'foo'|ucfirst }} {{ 'foo_bar'|camelize }} {{ 'a foo'|highlight('foo')|raw }} {{ 'Foo Bar'|initials }}"
+		)));
+		$twig->addExtension(new StringExtensions());
+		$this->assertSame('abab Foo fooBar a <em>foo</em> FB', $twig->render('test'));
 	}
-
-
 }
