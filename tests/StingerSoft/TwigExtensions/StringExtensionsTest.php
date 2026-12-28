@@ -13,6 +13,8 @@
 namespace StingerSoft\TwigExtensions;
 
 use PHPUnit\Framework\TestCase;
+use Twig\Environment;
+use Twig\Loader\ArrayLoader;
 
 class StringExtensionsTest extends TestCase {
 
@@ -22,4 +24,14 @@ class StringExtensionsTest extends TestCase {
 		$this->assertContainsOnlyInstancesOf('Twig\TwigFilter', $extension->getFilters());
 	}
 
+	/**
+	 * Runs the filters through Twig, as templates do
+	 */
+	public function testFiltersInTemplate(): void {
+		$twig = new Environment(new ArrayLoader(array(
+			'test' => "{{ 'ab'|repeat(2) }} {{ 'foo'|ucfirst }} {{ 'foo_bar'|camelize }} {{ 'a foo'|highlight('foo')|raw }} {{ 'Foo Bar'|initials }}"
+		)));
+		$twig->addExtension(new StringExtensions());
+		$this->assertSame('abab Foo fooBar a <em>foo</em> FB', $twig->render('test'));
+	}
 }

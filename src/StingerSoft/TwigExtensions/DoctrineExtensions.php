@@ -31,7 +31,7 @@ class DoctrineExtensions extends AbstractExtension {
 	/**
 	 * {@inheritDoc}
 	 */
-	public function getFilters() {
+	public function getFilters(): array {
 		return [
 			new TwigFilter('entityIcon', [$this, 'entityIconFilter']),
 			new TwigFilter('unproxify', [$this, 'unproxifyFilter']),

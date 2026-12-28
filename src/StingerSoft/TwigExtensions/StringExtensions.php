@@ -24,7 +24,7 @@ class StringExtensions extends AbstractExtension {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function getFilters() {
+	public function getFilters(): array {
 		return [
 			new TwigFilter('repeat', [$this, 'repeatFilter']),
 			new TwigFilter('ucfirst', [$this, 'ucFirstFilter']),

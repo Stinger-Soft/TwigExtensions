@@ -12,8 +12,10 @@
 
 namespace StingerSoft\TwigExtensions;
 
+use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
 use StingerSoft\DoctrineCommons\Utils\DoctrineFunctions;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DoctrineExtensionsTest extends TestCase {
 
@@ -44,7 +46,7 @@ class DoctrineExtensionsTest extends TestCase {
 
 	public function testGetEntityIconWDoctrineFunctions(): void {
 		$extension = new DoctrineExtensions();
-		$extension->setDoctrineFunctions(new DoctrineFunctions($this->mockAbstractManagerRegistry(), $this->mockTranslatorInterface()));
+		$extension->setDoctrineFunctions(new DoctrineFunctions($this->createStub(ManagerRegistry::class), $this->createStub(TranslatorInterface::class)));
 		$icon = $extension->entityIconFilter(new \stdClass());
 		$this->assertNull($icon);
 		$icon = $extension->entityIconFilter(new \stdClass(), "purpose");
@@ -59,30 +61,11 @@ class DoctrineExtensionsTest extends TestCase {
 		$this->assertEquals("purpose", $icon);
 	}
 
-	protected function getClassMock(): \PHPUnit\Framework\MockObject\MockObject {
-		$mock = $this->getMockBuilder(\stdClass::class)->setMethods([
-			'getEntityIcon',
-		])->getMock();
-		$mock->method('getEntityIcon')->willReturnCallback(static function ($purpose = null) {
-			if($purpose !== null) {
-				return $purpose;
+	private function getClassMock(): object {
+		return new class {
+			public function getEntityIcon(?string $purpose = null): string {
+				return $purpose ?? 'icon';
 			}
-			return "icon";
-		});
-		return $mock;
-	}
-
-	/**
-	 * @return \PHPUnit\Framework\MockObject\MockObject|\Doctrine\Common\Persistence\AbstractManagerRegistry
-	 */
-	protected function mockAbstractManagerRegistry(): \PHPUnit\Framework\MockObject\MockObject {
-		return $this->getMockBuilder('Doctrine\Persistence\AbstractManagerRegistry')->disableOriginalConstructor()->getMock();
-	}
-
-	/**
-	 * @return \PHPUnit\Framework\MockObject\MockObject|\Symfony\Contracts\Translation\TranslatorInterface
-	 */
-	protected function mockTranslatorInterface() {
-		return $this->getMockBuilder('Symfony\Contracts\Translation\TranslatorInterface')->disableOriginalConstructor()->getMock();
+		};
 	}
 }

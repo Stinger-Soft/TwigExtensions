@@ -17,11 +17,9 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class PrettyPrintExtensionsTest extends TestCase {
 
-	protected function mockTranslator(): \PHPUnit\Framework\MockObject\MockObject {
-		$translator = $this->getMockBuilder(TranslatorInterface::class)->disableOriginalConstructor()->setMethods([
-			'trans',
-		])->getMockForAbstractClass();
-		$translator->method('trans')->willReturnArgument(0);
+	private function mockTranslator(): TranslatorInterface {
+		$translator = $this->createStub(TranslatorInterface::class);
+		$translator->method('trans')->willReturnCallback(static fn(string $id, array $parameters): string => $id . json_encode($parameters));
 		return $translator;
 	}
 
@@ -31,4 +29,15 @@ class PrettyPrintExtensionsTest extends TestCase {
 		$this->assertContainsOnlyInstancesOf('Twig\TwigFilter', $extension->getFilters());
 	}
 
+	public function testHumanizeTimeDiff(): void {
+		$extension = new PrettyPrintExtensions($this->mockTranslator());
+		$result = $extension->humanizeTimeDiffFilter(new \DateTime('2020-01-01 10:00'), new \DateTime('2020-01-01 12:00'));
+		$this->assertStringContainsString('time.diff', $result);
+		$this->assertStringContainsString('time.hours', $result);
+	}
+
+	public function testHumanizeFileSize(): void {
+		$extension = new PrettyPrintExtensions($this->mockTranslator());
+		$this->assertStringContainsString('2', $extension->humanizeFileSizeFilter(2048));
+	}
 }

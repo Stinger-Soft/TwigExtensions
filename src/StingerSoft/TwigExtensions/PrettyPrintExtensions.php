@@ -37,7 +37,7 @@ class PrettyPrintExtensions extends AbstractExtension {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function getFilters() {
+	public function getFilters(): array {
 		return [
 			new TwigFilter('humanize_filesize', [$this, 'humanizeFileSizeFilter']),
 			new TwigFilter('humanize_timediff', [$this, 'humanizeTimeDiffFilter']),

@@ -23,7 +23,7 @@ class StaticExtensions extends AbstractExtension {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function getFunctions() {
+	public function getFunctions(): array {
 		return [
 			new TwigFunction('staticCall', [$this, 'staticCall']),
 			new TwigFunction('staticProperty', [$this, 'staticProperty',]),

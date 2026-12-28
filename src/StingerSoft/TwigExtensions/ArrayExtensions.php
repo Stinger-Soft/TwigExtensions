@@ -23,7 +23,7 @@ class ArrayExtensions extends AbstractExtension {
 	/**
 	 * {@inheritdoc}
 	 */
-	public function getFilters() {
+	public function getFilters(): array {
 		return [
 			new TwigFilter('unset', [$this, 'unsetFilter']),
 		];

@@ -28,15 +28,14 @@
 	},
 	"license" : "Apache-2.0",
 	"require" : {
-		"php" : ">=7.2",
-		"stinger-soft/php-commons" : "^1.0",
-		"symfony/translation-contracts" : ">=1.1",
-		"twig/twig" : "^2.0||^3.0"
+		"php" : "^8.2",
+		"stinger-soft/php-commons" : "^1.2",
+		"symfony/translation-contracts" : "^3.0",
+		"twig/twig" : "^3.0"
 	},
 	"require-dev" : {
-		"phpunit/phpunit" : "^9.5",
-		"php-coveralls/php-coveralls" : "^2.5",
-		"stinger-soft/doctrine-commons" : "~1.0@dev"
+		"phpunit/phpunit" : "^11.5.50",
+		"stinger-soft/doctrine-commons" : "^2.0"
 	},
 	"suggest": {
 		"stinger-soft/doctrine-commons": "In order to use the doctrine twig extensions"
@@ -46,8 +45,5 @@
 			"dev-master" : "0.1.x-dev",
 			"dev-develop" : "1.0.x-dev"
 		}
-	},
-	"config": {
-		"disable-tls": false
 	}
 }
